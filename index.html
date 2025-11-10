@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Jurnal Nasional - Data Mining & Data Science</title>
+  <!-- DataTables CSS -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- jQuery UI (untuk autocomplete) -->
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+  <!-- DataTables JS -->
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+</head>
+<body>
+  <h2>Daftar Jurnal Nasional Bahan Ajar Data Mining & Data Science</h2>
+
+  <!-- Input khusus untuk pencarian dengan rekomendasi -->
+  <label for="searchBox">Cari Jurnal:</label>
+  <input type="text" id="searchBox" placeholder="Ketik judul jurnal..." style="margin-bottom:15px; width:50%;">
+
+  <table id="jurnalTable" class="display" style="width:100%">
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Judul Jurnal</th>
+        <th>Penulis</th>
+        <th>Tahun</th>
+        <th>Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Penerapan Data Mining untuk Analisis Pola Pembelajaran</td>
+        <td>Andi Setiawan</td>
+        <td>2022</td>
+        <td><a href="https://ejurnal.example.ac.id/data-mining-2022" target="_blank">Baca Jurnal</a></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Pembelajaran Data Science berbasis Project Based Learning</td>
+        <td>Sri Lestari</td>
+        <td>2023</td>
+        <td><a href="https://ejurnal.example.ac.id/data-science-2023" target="_blank">Baca Jurnal</a></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Integrasi Data Mining dalam Kurikulum Bahan Ajar Informatika</td>
+        <td>Budi Santoso</td>
+        <td>2021</td>
+        <td><a href="https://ejurnal.example.ac.id/bahan-ajar-dm" target="_blank">Baca Jurnal</a></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Pengembangan Bahan Ajar Data Science untuk Mahasiswa Informatika</td>
+        <td>Dewi Rahmawati</td>
+        <td>2020</td>
+        <td><a href="https://ejurnal.example.ac.id/bahan-ajar-ds" target="_blank">Baca Jurnal</a></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Studi Perbandingan Algoritma Data Mining dalam Analisis Data Akademik</td>
+        <td>Rizky Pratama</td>
+        <td>2021</td>
+        <td><a href="https://ejurnal.example.ac.id/algoritma-dm" target="_blank">Baca Jurnal</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    $(document).ready(function() {
+      // Inisialisasi DataTables
+      var table = $('#jurnalTable').DataTable({
+        "language": {
+          "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/id.json"
+        }
+      });
+
+      // Ambil semua judul jurnal untuk autocomplete (hapus duplikat)
+      var jurnalList = [];
+      $('#jurnalTable tbody tr').each(function() {
+        var judul = $(this).find("td:eq(1)").text().trim(); // ambil kolom judul
+        if (judul && !jurnalList.includes(judul)) {
+          jurnalList.push(judul);
+        }
+      });
+
+      // Aktifkan autocomplete
+      $("#searchBox").autocomplete({
+        source: jurnalList,
+        select: function(event, ui) {
+          // Filter tabel berdasarkan pilihan
+          table.search(ui.item.value).draw();
+        }
+      });
+
+      // Update tabel saat user mengetik manual
+      $("#searchBox").on("keyup", function() {
+        table.search(this.value).draw();
+      });
+    });
+  </script>
+</body>
+</html>
